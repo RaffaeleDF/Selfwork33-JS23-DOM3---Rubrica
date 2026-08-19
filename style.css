@@ -1,0 +1,17 @@
+/* Variabili: i colori li scrivo una volta sola qui */
+:root {
+  --blu-scuro: #1e293b;
+  --azzurro: #0d6efd;
+}
+
+
+.intestazione {
+  background-color: var(--blu-scuro);
+}
+
+/* Quando il form e' in modalita' modifica cambio il bordo della card */
+.card.modalita-modifica { /* Due classi concatenate valgono il doppio di una sola nel calcolo della specificità, "questa sovrascrive quella di Bootstrap" ed evito di usare !important*/
+  border-color: var(--azzurro);
+  border-width: 2px;
+}
+

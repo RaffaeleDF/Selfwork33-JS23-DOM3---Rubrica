@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rubrica contatti</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <!-- Icone di Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <!-- Il mio foglio di stile: va dopo Bootstrap cosi' le mie regole vincono -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+  <!-- INTESTAZIONE -->
+  <header class="intestazione py-4 mb-5">
+    <div class="container">
+      <h1 class="fs-3 text-white mb-0">
+        <i class="bi bi-journal-bookmark-fill"></i> <!-- Icona -->
+        Rubrica contatti
+      </h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="row">
+
+      <!-- COLONNA SINISTRA: FORM -->
+      <section class="col-12 col-lg-4">
+        <div class="card">
+          <div class="card-body">
+
+            <h2 class="card-title fs-5 mb-4" id="titoloForm">Nuovo contatto</h2>
+
+            <form id="formContatto">
+
+              <div class="mb-3">
+                <label for="nome" class="form-label">Nome</label>
+                <input type="text" id="nome" class="form-control" placeholder="Inserisci il nome" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="cognome" class="form-label">Cognome</label>
+                <input type="text" id="cognome" class="form-control" placeholder="Inserisci il cognome" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="telefono" class="form-label">Telefono</label>
+                <input type="number" id="telefono" class="form-control" placeholder="Inserisci il telefono" required>
+              </div>
+
+              <div class="mb-4">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" class="form-control" placeholder="Inserisci l'email" required>
+              </div>
+
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary" id="btnSalva">
+                  Aggiungi contatto
+                </button>
+                <!-- Questo bottone compare solo quando sto modificando -->
+                <button type="button" class="btn btn-outline-secondary d-none" id="btnAnnulla">
+                  Annulla modifica
+                </button>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- COLONNA DESTRA: TABELLA -->
+      <section class="col-12 col-lg-8">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="fs-5 mb-0">
+            Contatti in rubrica
+            <span class="badge text-bg-secondary" id="contatore">0</span>  <!-- Uso la classe di bootstrap "badge" per dare una forma al conetnitore -->
+          </h2>
+          <button type="button" class="btn btn-sm btn-outline-primary" id="btnMostra">
+            Nascondi lista
+          </button>
+        </div>
+
+        <!-- Il contenitore che viene mostrato/nascosto -->
+        <div id="contenitoreLista">
+
+        <!-- Decido di usare "table" in quanto piu' comodo poi operare con JS. Da come ho capito quello che è morto è l'uso di <table> per impaginare,
+        ma per i dati tabellari invece è comodo. La tabella funziona così:
+        <table> ... </table>     È il contenitore di tutta la tabella;
+        <caption> ... </caption> È il titolo della tabella e va subito dopo l'apertura di <table>, prima di tutto il resto; è il modo corretto di intitolare una tabella. Meglio di un <h2> sopra, perché resta legato ad essa;
+        <thead> ... </thead>     Contiene la riga o le righe di intestazione;
+        <tr> ... </tr>           È la riga della tabella (non contiene mai testo direttamente, solo celle);
+        <th> ... </th>           È la cella di intestazione della tabella;
+        <tbody> ... <tbody>      È Il corpo con i dati;
+        <td> ... </td>           È il dato della cella della tabella;
+        <tfoot> ... </tfoot>     Un'eventuale riga conclusiva — tipicamente un totale;
+        <colgroup> con <col> permette di applicare stili a intere colonne — utile per fissare le larghezze -->
+
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              
+              <thead>
+                <tr>
+                  <th scope="col">Nome</th>
+                  <th scope="col">Cognome</th>
+                  <th scope="col">Telefono</th>
+                  <th scope="col">Email</th>
+                  <th scope="col" class="text-end">Azioni</th>
+                </tr>
+              </thead>
+              <!-- Le righe le genera JavaScript: qui parto vuoto -->
+              <tbody id="corpoTabella"></tbody>
+            </table>
+          </div>
+
+          <!-- Messaggio che compare solo quando la rubrica e' vuota -->
+          <p class="text-center text-secondary py-4 d-none" id="messaggioVuoto">
+            Nessun contatto in rubrica.
+          </p>
+
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <!-- Il mio script: va in fondo, cosi' l'HTML esiste gia' quando parte -->
+  <script src="./script.js"></script>
+</body>
+</html>
